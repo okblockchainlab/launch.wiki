@@ -1,21 +1,20 @@
 1. cosmos/irisnet目前的生产应用中最应该关注的的性能指标都有哪些
 1. 性能测试方案以及测试网络拓扑
     1. 多少个Validator node, 都在哪里部署
-        * 2次测试
+        * irisnet主网上线前有40个validator全球化部署, 边界向其中5个validator提交tx
     1. 发送请求的client是什么形势: 命令行工具还是直接通过api, 抑或第三方的测试工具
         * 类似tiger的测试工具
     1. client有多少个，都在哪里部署, 这些client都向固定的Validator提交tx吗
-        * client与validator在同一个机器, 固定向本地validator发送数据
+        * client与validator在同一个机器, 每个client固定向本地validator发送数据
     1. 测试中发送的一个tx大概多少字节
     1. 一个请求包含多少个tx
         * 1个
     1. 测试持续多长时间
         * 1个小时
     1. 测试过程中区块max tx num多少, 该区块出块时长(被commit后距离上个区块被commit的时间间隔)
-        * 一个块不超过2M，一个tx不超过1k，一个块实测1000多个tx，出块间隔6-7秒
+        * 一个块不超过2M，一个tx不超过1k，一个块实测1000多个tx，出块间隔6-7秒，平均tps350, 峰值700
 1. 测试是通过下面什么协议, 还是3种都测了, 结果分别是什么
-    1. 用rest/http, 没有用jsonrpc
-    
+    * 用rest测试, 没有用jsonrpc
 1. 监控指标（关注的性能指标，区块方面，服务器硬件方面）；
 1. 监控工具；
 1. 测试数据生成方法；
